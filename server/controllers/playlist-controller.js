@@ -86,10 +86,103 @@ readPlaylistPairs = async (req, res) => {
         }
     }).catch(err => console.log(err))
 }
+updatePlaylist = async (req, res) => {
+    await Playlist.findOne({ _id: req.params.id }, (err, list) => {
+        if (err) {
+            return res.status(400).json({ success: false, error: err })
+        }
+        if(!list){
+            return res.status(404).json({ success:false, error:err})
+        }
+        //okay now we have playlist
+        const body = req.body;
+        //just in case we wont more things later
+        if(body.name){
+            list.name = body.name;
+        }
+        list
+            .save()
+            .then(() => {
+                return res.status(200).json({
+                    success: true,
+                    playlist: list,
+                    message: 'Playlist Created!',
+                })
+            })
+            .catch(error => {
+                return res.status(400).json({
+                    error,
+                    message: 'Playlist Not Updated!',
+                })
+            })
+    })
+}
+updateSongs = async (req, res) => {
+    try {
+        const list = await Playlist.findOne({ _id: req.params.id });
+        if(!list){
+            return res.status(404).json({ success: false, message: 'Playlist not found' });
+        }     
+        const body = req.body;
+        const type = body.type;
+        
+        switch(type){
+            case "add":
+                if(body.song){
+                    list.songs.push(body.song);
+                    await list.save();
 
+                    return res.status(200).json({
+                        success: true,
+                        message: 'Playlist Updated!',
+                        playlist: list,
+                    });
+                } else {
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Playlist Not Updated!',
+                        playlist: list,
+                    });
+                }
+            case "remove":
+                if(body.index != null && body.index > -1 && body.index < list.songs.length){
+                    list.songs.splice(body.index, 1);
+                    await list.save();
+
+                    return res.status(200).json({
+                        success: true,
+                        message: 'Playlist Updated!',
+                        playlist: list,
+                    });
+                } else {
+                    return res.status(400).json({
+                        success: false,
+                        message: 'Playlist Not Updated!',
+                        playlist: list,
+                    });
+                }
+            case "move":
+                break;
+            case "edit":
+                break;
+            default:
+                return res.status(404).json({
+                    success: false,
+                    message: 'Unexpected Update Type' });
+        }
+    } catch (err) {
+        console.error('Error updating playlist:', err);
+        return res.status(400).json({
+            success: false,
+            message: 'Playlist Not Updated!',
+            error: err.message,
+        });
+    } 
+}
 module.exports = {
     createPlaylist,
     readAllPlaylists,
     readPlaylistPairs,
     readPlaylistById,
+    updatePlaylist,
 }
