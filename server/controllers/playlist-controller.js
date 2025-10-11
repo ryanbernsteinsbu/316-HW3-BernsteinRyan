@@ -6,6 +6,7 @@ const Playlist = require('../models/playlist-model')
     
     @author McKilla Gorilla
 */
+const isValidIndex = (i, arr) => i != null && Number.isInteger(i) && i >= 0 && i < arr.length;
 createPlaylist = (req, res) => {
     const body = req.body;
     console.log("createPlaylist body: " + body);
@@ -117,6 +118,27 @@ updatePlaylist = async (req, res) => {
             })
     })
 }
+function moveSong(start, end, list) {
+    const songs = list.songs;
+    // console.log(songs);
+    // console.log("test");
+    const [moved] = songs.splice(start, 1);
+    songs.splice(end, 0, moved);
+}
+const paramFailResp = (res, list) => {
+    res.status(400).json({
+        success: false,
+        message: 'Playlist Not Updated!',
+        playlist: list,
+    });
+}
+const successResp = (res, list) => {
+    res.status(200).json({
+        success: true,
+        message: 'Playlist Updated!',
+        playlist: list,
+    });
+}
 updateSongs = async (req, res) => {
     try {
         const list = await Playlist.findOne({ _id: req.params.id });
@@ -125,46 +147,44 @@ updateSongs = async (req, res) => {
         }     
         const body = req.body;
         const type = body.type;
-        
+        // console.log(list.songs); 
         switch(type){
             case "add":
                 if(body.song){
                     list.songs.push(body.song);
                     await list.save();
 
-                    return res.status(200).json({
-                        success: true,
-                        message: 'Playlist Updated!',
-                        playlist: list,
-                    });
+                    return successResp(res, list);
                 } else {
-                    return res.status(400).json({
-                        success: false,
-                        message: 'Playlist Not Updated!',
-                        playlist: list,
-                    });
+                    return paramFailResp(res, list);
                 }
             case "remove":
-                if(body.index != null && body.index > -1 && body.index < list.songs.length){
+                if(isValidIndex(body.index, list.songs)){
                     list.songs.splice(body.index, 1);
                     await list.save();
 
-                    return res.status(200).json({
-                        success: true,
-                        message: 'Playlist Updated!',
-                        playlist: list,
-                    });
+                    return successResp(res, list);
                 } else {
-                    return res.status(400).json({
-                        success: false,
-                        message: 'Playlist Not Updated!',
-                        playlist: list,
-                    });
+                    return paramFailResp(res, list);
                 }
             case "move":
-                break;
+                if(isValidIndex(body.start, list.songs) && isValidIndex(body.end, list.songs)){
+                    moveSong(body.start, body.end, list);
+                    await list.save();
+
+                    return successResp(res, list);
+                } else {
+                    return paramFailResp(res, list);
+                }
             case "edit":
-                break;
+                if(isValidIndex(body.index) && body.song != null){
+                    list.songs.splice(index, 1, body.song); 
+                    await list.save();
+
+                    return successResp(res, list);
+                } else {
+                    return paramFailResp(res, list);
+                }
             default:
                 return res.status(404).json({
                     success: false,
@@ -185,4 +205,5 @@ module.exports = {
     readPlaylistPairs,
     readPlaylistById,
     updatePlaylist,
+    updateSongs,
 }
