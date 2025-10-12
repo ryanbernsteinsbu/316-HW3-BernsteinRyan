@@ -357,7 +357,7 @@ export const useGlobalStore = () => {
         async function asyncCreateSong() {
             let listId = store.currentList._id;
             let payload = {"type": "add", "index": index, "song": song};
-            console.log(payload);
+            // console.log(payload);
             const response = await requestSender.editPlaylistSongs(listId, payload);
             if (response.data.success) {
                 const newList = response.data.playlist; 
@@ -375,28 +375,77 @@ export const useGlobalStore = () => {
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
     // start TO end AND ADJUSTS ALL OTHER ITEMS ACCORDINGLY
     store.moveSong = function(start, end) {
-
+        async function asyncMoveSong() {
+            let listId = store.currentList._id;
+            let payload = {"type": "move", "start": start, "end": end};
+            // console.log(payload);
+            const response = await requestSender.editPlaylistSongs(listId, payload);
+            if (response.data.success) {
+                const newList = response.data.playlist; 
+                storeReducer({
+                    type: GlobalStoreActionType.SET_CURRENT_LIST,
+                    payload: newList
+                });
+            }
+            else {
+                console.log("API FAILED TO MOVE A SONG");
+            }
+        }
+        asyncMoveSong();
     }
     // THIS FUNCTION REMOVES THE SONG AT THE index LOCATION
     // FROM THE CURRENT LIST
     store.removeSong = function(index) {
-
+        async function asyncRemoveSong() {
+            let listId = store.currentList._id;
+            let payload = {"type": "remove", "index": index};
+            // console.log(payload);
+            const response = await requestSender.editPlaylistSongs(listId, payload);
+            if (response.data.success) {
+                const newList = response.data.playlist; 
+                storeReducer({
+                    type: GlobalStoreActionType.SET_CURRENT_LIST,
+                    payload: newList
+                });
+            }
+            else {
+                console.log("API FAILED TO REMOVE A SONG");
+            }
+        }
+        asyncRemoveSong();
     }
     // THIS FUNCTION UPDATES THE TEXT IN THE ITEM AT index TO text
     store.updateSong = function(index, songData) {
-
+        async function asyncRemoveSong() {
+            let listId = store.currentList._id;
+            let payload = {"type": "edit", "index": index, "song": songData};
+            // console.log(payload);
+            const response = await requestSender.editPlaylistSongs(listId, payload);
+            if (response.data.success) {
+                const newList = response.data.playlist; 
+                storeReducer({
+                    type: GlobalStoreActionType.SET_CURRENT_LIST,
+                    payload: newList
+                });
+            }
+            else {
+                console.log("API FAILED TO EDIT A SONG");
+            }
+        }
+        asyncRemoveSong();
     }
     // THIS ADDS A BRAND NEW SONG
     store.addNewSong = () => {
-        store.createSong(store.getPlaylistSize(), newSongTemplate);
+        store.addCreateSongTransaction(store.getPlaylistSize(), newSongTemplate.title, newSongTemplate.artist, newSongTemplate.year, newSongTemplate.youTubeId);
     }
     
     // THIS FUNCDTION ADDS A CreateSong_Transaction TO THE TRANSACTION STACK
-    store.addCreateSongTransaction = (index, title, artist, youTubeId) => {
+    store.addCreateSongTransaction = (index, title, artist, year, youTubeId) => {
         // ADD A SONG ITEM AND ITS NUMBER
         let song = {
             title: title,
             artist: artist,
+            year: year,
             youTubeId: youTubeId
         };
         let transaction = new CreateSong_Transaction(store, index, song);
@@ -417,6 +466,7 @@ export const useGlobalStore = () => {
         let oldSongData = {
             title: song.title,
             artist: song.artist,
+            year: song.year,
             youTubeId: song.youTubeId
         };
         let transaction = new UpdateSong_Transaction(this, index, oldSongData, newSongData);        

@@ -179,7 +179,7 @@ updateSongs = async (req, res) => {
                 }
             case "edit":
                 if(isValidIndex(body.index, list.songs) && body.song != null){
-                    list.songs.splice(index, 1, body.song); 
+                    list.songs.splice(body.index, 1, body.song); 
                     await list.save();
 
                     return successResp(res, list);
