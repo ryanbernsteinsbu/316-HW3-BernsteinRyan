@@ -206,7 +206,18 @@ export const useGlobalStore = () => {
 
     // THIS FUNCTION PROCESSES CHANGING A LIST NAME
     store.changeListName = function (id, newName) {
- 
+        // console.log(id);
+        async function asyncChangeListName() {
+            let payload = { "name": newName};
+            const response = await requestSender.editPlaylist(id,payload);
+            if (response.data.success) {
+                store.loadIdNamePairs();
+            }
+            else {
+                console.log("API FAILED TO RENAME LIST");
+            }
+        }
+        asyncChangeListName();
     }
 
     // THIS FUNCTION PROCESSES CLOSING THE CURRENTLY LOADED LIST
@@ -245,6 +256,7 @@ export const useGlobalStore = () => {
 
     // THIS FUNCTION LOADS ALL THE ID, NAME PAIRS SO WE CAN LIST ALL THE LISTS
     store.loadIdNamePairs = function () {
+        // console.log("please");
         async function asyncLoadIdNamePairs() {
             const response = await requestSender.readPlaylistPairs();
             if (response.data.success) {
