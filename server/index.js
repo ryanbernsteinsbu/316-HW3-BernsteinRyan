@@ -13,7 +13,7 @@ const cors = require('cors')
 // CREATE OUR SERVER
 const app = express()
 app.use(express.urlencoded({ extended: true }))
-app.use(cors())
+app.use(cors({origin: 'http://localhost:3000',}))
 app.use(express.json())
 
 // SETUP OUR OWN ROUTERS AS MIDDLEWARE

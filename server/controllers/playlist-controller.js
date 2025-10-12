@@ -150,8 +150,9 @@ updateSongs = async (req, res) => {
         // console.log(list.songs); 
         switch(type){
             case "add":
-                if(body.song){
-                    list.songs.push(body.song);
+                console.log(list.songs.length);
+                if((body.index == 0 || isValidIndex(body.index - 1, list.songs)) && body.song){
+                    list.songs.splice(body.index, 0, body.song);
                     await list.save();
 
                     return successResp(res, list);
@@ -177,7 +178,7 @@ updateSongs = async (req, res) => {
                     return paramFailResp(res, list);
                 }
             case "edit":
-                if(isValidIndex(body.index) && body.song != null){
+                if(isValidIndex(body.index, list.songs) && body.song != null){
                     list.songs.splice(index, 1, body.song); 
                     await list.save();
 

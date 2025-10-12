@@ -12,9 +12,14 @@ const CurrentModal = {
     DELETE_LIST : "DELETE_LIST",
     EDIT_SONG : "EDIT_SONG"
 }
-
-/*
-    This is our global data store. Note that it uses the Flux design pattern,
+const newSongTemplate = 
+{
+    title: "Untitled",
+        year: 2000,
+        artist: "???",
+        youTubeId: "dQw4w9WgXcQ"
+};
+ /*   This is our global data store. Note that it uses the Flux design pattern,
     which makes use of things like actions and reducers. 
     
     @author McKilla Gorilla
@@ -210,8 +215,17 @@ export const useGlobalStore = () => {
         async function asyncChangeListName() {
             let payload = { "name": newName};
             const response = await requestSender.editPlaylist(id,payload);
-            if (response.data.success) {
-                store.loadIdNamePairs();
+            const pairs = await requestSender.readPlaylistPairs();
+            if (response.data.success || pairs.data.success) {
+                let newList = response.data.playlist;
+                let idNamePairs = pairs.data.idNamePairs;
+                storeReducer({
+                    type: GlobalStoreActionType.CHANGE_LIST_NAME,
+                    payload: {
+                        "idNamePairs": idNamePairs,
+                        "playlist": newList
+                    }
+                });
             }
             else {
                 console.log("API FAILED TO RENAME LIST");
@@ -340,7 +354,23 @@ export const useGlobalStore = () => {
     // THIS FUNCTION CREATES A NEW SONG IN THE CURRENT LIST
     // USING THE PROVIDED DATA AND PUTS THIS SONG AT INDEX
     store.createSong = function(index, song) {
-
+        async function asyncCreateSong() {
+            let listId = store.currentList._id;
+            let payload = {"type": "add", "index": index, "song": song};
+            console.log(payload);
+            const response = await requestSender.editPlaylistSongs(listId, payload);
+            if (response.data.success) {
+                const newList = response.data.playlist; 
+                storeReducer({
+                    type: GlobalStoreActionType.SET_CURRENT_LIST,
+                    payload: newList
+                });
+            }
+            else {
+                console.log("API FAILED TO CREATE A NEW SONG");
+            }
+        }
+        asyncCreateSong();
     }
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
     // start TO end AND ADJUSTS ALL OTHER ITEMS ACCORDINGLY
@@ -358,7 +388,7 @@ export const useGlobalStore = () => {
     }
     // THIS ADDS A BRAND NEW SONG
     store.addNewSong = () => {
-
+        store.createSong(store.getPlaylistSize(), newSongTemplate);
     }
     
     // THIS FUNCDTION ADDS A CreateSong_Transaction TO THE TRANSACTION STACK
