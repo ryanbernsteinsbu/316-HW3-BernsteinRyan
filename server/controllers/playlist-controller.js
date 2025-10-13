@@ -143,6 +143,7 @@ updatePlaylist = async (req, res) => {
 }
 queryName = async (req, res) => {
     try {
+        // console.log(req);
         const startsWith = req.body.startsWith;
         if (!startsWith) {
             return res.status(400).json({
@@ -163,14 +164,27 @@ queryName = async (req, res) => {
         return res.status(400).json({ success: false, error: err.message });
     }
 }
+function removeDups(arr){
+    return Array.from(
+        new Map(arr.map(song => [`${song.title}-${song.artist}-${song.year}`, song])).values()
+    )
+}
 querySongs = async (req, res) => {
     try {
         const {title, artist, year} = req.body;
-        let match = {}
-        if (title) match['songs.title'] = title;
-        if (artist) match['songs.artist'] = artist;
-        if (year) match['songs.year'] = year;
-
+        const playlists = await Playlist.find({}, { songs: 1, _id: 0 });
+        let songs = playlists.flatMap(p => p.songs);
+        songs = songs.filter(song => {
+            const titleMatch = !title || song.title === title;
+            const artistMatch = !artist || song.artist === artist;
+            const yearMatch = !year || song.year === year;
+            return titleMatch && artistMatch && yearMatch;
+        });
+        cleanedSongs = removeDups(songs);
+        return res.status(200).json({
+            success: true,
+            songs: cleanedSongs
+        });
     } catch (err){
         console.error('Error fetching playlists:', err);
         return res.status(400).json({ success: false, error: err.message });
@@ -266,4 +280,6 @@ module.exports = {
     updatePlaylist,
     updateSongs,
     deleteList,
+    querySongs,
+    queryName
 }

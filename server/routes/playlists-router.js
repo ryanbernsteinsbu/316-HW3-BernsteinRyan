@@ -16,4 +16,6 @@ router.get('/playlistpairs', PlaylistController.readPlaylistPairs)
 router.patch('/playlist/:id', PlaylistController.updatePlaylist)
 router.patch('/playlist/:id/songs', PlaylistController.updateSongs)
 router.delete('/playlist/:id', PlaylistController.deleteList)
+router.get('/playlists/query', PlaylistController.queryName)
+router.get('/songs/query', PlaylistController.querySongs)
 module.exports = router
