@@ -40,6 +40,29 @@ createPlaylist = (req, res) => {
             })
         })
 }
+deleteList = async (req, res) => {
+    try {
+        const list = await Playlist.findOne({ _id: req.params.id });
+        if (!list) {
+            return res.status(404).json({
+                success: false,
+                message: 'Playlist not found!',
+            });
+        }
+        await list.deleteOne()
+        return res.status(200).json({
+            success: true,
+            message: 'Playlist deleted successfully!',
+        });
+    } catch (err) {
+        console.error('Error updating playlist:', err);
+        return res.status(400).json({
+            success: false,
+            message: 'Playlist Not Updated!',
+            error: err.message,
+        });
+    }
+}
 readPlaylistById = async (req, res) => {
     await Playlist.findOne({ _id: req.params.id }, (err, list) => {
         if (err) {
@@ -117,6 +140,41 @@ updatePlaylist = async (req, res) => {
                 })
             })
     })
+}
+queryName = async (req, res) => {
+    try {
+        const startsWith = req.body.startsWith;
+        if (!startsWith) {
+            return res.status(400).json({
+                success: false,
+                message: "Missing query string",
+            });
+        }
+
+        const regex = new RegExp('^' + startsWith, 'i');
+        const playlists = await Playlist.find({ name: { $regex: regex } });
+
+        return res.status(200).json({
+            success: true,
+            playlists,
+        });
+    } catch (err) {
+        console.error('Error fetching playlists:', err);
+        return res.status(400).json({ success: false, error: err.message });
+    }
+}
+querySongs = async (req, res) => {
+    try {
+        const {title, artist, year} = req.body;
+        let match = {}
+        if (title) match['songs.title'] = title;
+        if (artist) match['songs.artist'] = artist;
+        if (year) match['songs.year'] = year;
+
+    } catch (err){
+        console.error('Error fetching playlists:', err);
+        return res.status(400).json({ success: false, error: err.message });
+    } 
 }
 function moveSong(start, end, list) {
     const songs = list.songs;
@@ -207,4 +265,5 @@ module.exports = {
     readPlaylistById,
     updatePlaylist,
     updateSongs,
+    deleteList,
 }

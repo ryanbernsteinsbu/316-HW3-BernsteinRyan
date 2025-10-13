@@ -306,6 +306,14 @@ export const useGlobalStore = () => {
     }
     store.deleteMarkedList = function() {
         store.hideModals();
+        async function deleteList(){
+            console.log(store.listIdMarkedForDeletion);
+            const response = await requestSender.deletePlaylist(store.listIdMarkedForDeletion);
+            if (response.data.success) {
+                store.loadIdNamePairs();
+            }
+        }
+        deleteList();
     }
     // THIS FUNCTION SHOWS THE MODAL FOR PROMPTING THE USER
     // TO SEE IF THEY REALLY WANT TO DELETE THE LIST
