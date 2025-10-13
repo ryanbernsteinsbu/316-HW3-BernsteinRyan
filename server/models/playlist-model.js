@@ -10,6 +10,7 @@ const playlistSchema = new Schema(
     {
         name: { type: String, required: true },
         songs: { type: [{
+            _id: false,
             title: String,
             artist: String,
             year: Number,
