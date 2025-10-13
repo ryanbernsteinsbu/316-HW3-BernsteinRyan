@@ -1,10 +1,10 @@
 {
 	"info": {
-		"_postman_id": "51217472-095f-4d73-91ad-5dadc65ff22d",
+		"_postman_id": "f9a11958-7cc3-4fe6-a741-db28698b00fe",
 		"name": "Playlister",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "48757734",
-		"_collection_link": "https://richard-2b691b1d-1479019.postman.co/workspace/Richard-McKenna's-Workspace~ac28370e-a353-46a3-8d1b-a8cebb69b2aa/collection/48757734-51217472-095f-4d73-91ad-5dadc65ff22d?action=share&source=collection_link&creator=48757734"
+		"_exporter_id": "49091753",
+		"_collection_link": "https://ryan-bernstein-4966257.postman.co/workspace/Ryan-Bernstein's-Workspace~fd5b3138-215a-4301-89e4-c20209f55215/collection/49091753-f9a11958-7cc3-4fe6-a741-db28698b00fe?action=share&source=collection_link&creator=49091753"
 	},
 	"item": [
 		{
@@ -96,6 +96,513 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Create esoterics",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"{",
+									"    \"name\": \"esoterics\",",
+									"    \"songs\": [",
+									"        {",
+									"            \"title\": \"El darrer ofec del màrtir\",",
+									"            \"artist\": \"Amargor\",",
+									"            \"year\": 2022,",
+									"            \"youTubeId\": \"0gbzViD2Tes\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Meshes of the Afternoon\",",
+									"            \"artist\": \"Teji Ito\",",
+									"            \"year\": 1957,",
+									"            \"youTubeId\": \"L8OxdYCLpIA\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Revolution 9\",",
+									"            \"artist\": \"The Beatles\",",
+									"            \"year\": 1968,",
+									"            \"youTubeId\": \"SNdcFPjGsm8\"",
+									"        },",
+									"        {",
+									"            \"title\": \"A Day\",",
+									"            \"artist\": \"Clan of Xymox\",",
+									"            \"year\": 1985,",
+									"            \"youTubeId\": \"x3fsh8JefvM\"",
+									"        },",
+									"        {",
+									"            \"title\": \"1234\",",
+									"            \"artist\": \"clown core\",",
+									"            \"year\": 2021,",
+									"            \"youTubeId\": \"UsBFrUW_8e8\"",
+									"        },",
+									"        {",
+									"            \"title\": \"ROKE UP IN THE WRONG HOOD\",",
+									"            \"artist\": \"Infectious Jelqing\",",
+									"            \"year\": 2024,",
+									"            \"youTubeId\": \"livtaIR0PnA\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Above The Burning Sand\",",
+									"            \"artist\": \"Coltaine\",",
+									"            \"year\": 2025,",
+									"            \"youTubeId\": \"HjBNXWaT8Lo\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Varnish\",",
+									"            \"artist\": \"African-American Sound Recordings\",",
+									"            \"year\": 2023,",
+									"            \"youTubeId\": \"qXIBcCh3Zuw\"",
+									"        },",
+									"        {",
+									"            \"title\": \"cindy, the tv is leaking...\",",
+									"            \"artist\": \"concealer.\",",
+									"            \"year\": 2024,",
+									"            \"youTubeId\": \"YRaY_j_cKek\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Longing Leans And Beckons\",",
+									"            \"artist\": \"Totem Skin\",",
+									"            \"year\": 2015,",
+									"            \"youTubeId\": \"EF169a0YFUc\"",
+									"        },",
+									"        {",
+									"            \"title\": \"La Traversée Du Pont Par Le Chameau\",",
+									"            \"artist\": \"Théo Girard\",",
+									"            \"year\": 2017,",
+									"            \"youTubeId\": \"4t_rpsWPEP8\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Amargor\",",
+									"            \"artist\": \"Svdestada\",",
+									"            \"year\": 2023,",
+									"            \"youTubeId\": \"DQ-sz4N0QLc\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Cathédrales de poussière\",",
+									"            \"artist\": \"Yarostan\",",
+									"            \"year\": 2025,",
+									"            \"youTubeId\": \"jXuGaLv340o\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Clover\",",
+									"            \"artist\": \"Sleeper's Bell\",",
+									"            \"year\": 2025,",
+									"            \"youTubeId\": \"nessPFzkNiA\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Star * 69\",",
+									"            \"artist\": \"Snõõper\",",
+									"            \"year\": 2025,",
+									"            \"youTubeId\": \"E8iiXVh1UUM\"",
+									"        },",
+									"        {",
+									"            \"title\": \"CAN'T BELIEVE\",",
+									"            \"artist\": \"GLOCKTEAU TWINS\",",
+									"            \"year\": 2024,",
+									"            \"youTubeId\": \"dwm48a4OjD4\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Gambled House We're Wiping Fire (Psalm -1)\",",
+									"            \"artist\": \"Monde UFO\",",
+									"            \"year\": 2025,",
+									"            \"youTubeId\": \"Z5CPz7BWgKA\"",
+									"        },",
+									"        {",
+									"            \"title\": \"أكثر\",",
+									"            \"artist\": \"Burqa Boyz\",",
+									"            \"year\": 2025,",
+									"            \"youTubeId\": \"6OfjEHf8YDY\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Stereoscenic\",",
+									"            \"artist\": \"Koen Daigaku\",",
+									"            \"year\": 2022,",
+									"            \"youTubeId\": \"NvWrDR-uiso\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Легенда o...\",",
+									"            \"artist\": \"spopielony\",",
+									"            \"year\": 2019,",
+									"            \"youTubeId\": \"B4lP2AqVsTQ\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Disguised in Scintillations\",",
+									"            \"artist\": \"Nuvolascura\",",
+									"            \"year\": 2020,",
+									"            \"youTubeId\": \"4TUpVFN_PS4\"",
+									"        }",
+									"    ]",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Don't be Rude\",\r\n    \"songs\": [\r\n        {\r\n            \"title\": \"A Message to You Rudy\",\r\n            \"artist\": \"The Specials\",\r\n            \"year\": 1979,\r\n            \"youTubeId\": \"cntvEDbagAw\"\r\n        },\r\n        {\r\n            \"title\": \"Rudie Can't Fail\",\r\n            \"artist\": \"The Clash\",\r\n            \"year\": 1979,\r\n            \"youTubeId\": \"uEK9oK02D1M\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create faves",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"{",
+									"    \"name\": \"faves\",",
+									"    \"songs\": [",
+									"        {",
+									"            \"title\": \"Semi-Charmed Life\",",
+									"            \"artist\": \"Third Eye Blind\",",
+									"            \"year\": 1997,",
+									"            \"youTubeId\": \"beINamVRGy4\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Fluorescent Adolescent\",",
+									"            \"artist\": \"Arctic Monkeys\",",
+									"            \"year\": 2007,",
+									"            \"youTubeId\": \"ma9I9VBKPiw\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Alcohol-Free\",",
+									"            \"artist\": \"TWICE\",",
+									"            \"year\": 2021,",
+									"            \"youTubeId\": \"XA2YEHn-A8Q\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Falling For You\",",
+									"            \"artist\": \"Weezer\",",
+									"            \"year\": 1996,",
+									"            \"youTubeId\": \"hdrAsZ7ebuc\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Gee\",",
+									"            \"artist\": \"Girls' Generation\",",
+									"            \"year\": 2009,",
+									"            \"youTubeId\": \"U7mPqycQ0tQ\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Lean Beef Patty\",",
+									"            \"artist\": \"JPEGMAFIA;Danny Brown\",",
+									"            \"year\": 2023,",
+									"            \"youTubeId\": \"8YgxQlS2054\"",
+									"        },",
+									"        {",
+									"            \"title\": \"說愛你\",",
+									"            \"artist\": \"Jolin Tsai\",",
+									"            \"year\": 2003,",
+									"            \"youTubeId\": \"cOBQgUZnceg\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Touch Me When We're Dancing\",",
+									"            \"artist\": \"Carpenters\",",
+									"            \"year\": 1981,",
+									"            \"youTubeId\": \"yMI6NTIyP-0\"",
+									"        },",
+									"        {",
+									"            \"title\": \"When You're Gone\",",
+									"            \"artist\": \"The Cranberries\",",
+									"            \"year\": 1996,",
+									"            \"youTubeId\": \"RUmdWdEgHgk\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Summertime\",",
+									"            \"artist\": \"The Sundays\",",
+									"            \"year\": 1997,",
+									"            \"youTubeId\": \"Z778slDEsds\"",
+									"        },",
+									"        {",
+									"            \"title\": \"No Surprises\",",
+									"            \"artist\": \"Radiohead\",",
+									"            \"year\": 1997,",
+									"            \"youTubeId\": \"u5CVsCnxyXg\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Lover, You Should've Come Over\",",
+									"            \"artist\": \"Jeff Buckley\",",
+									"            \"year\": 1994,",
+									"            \"youTubeId\": \"HxfE6PJmGS8\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Sophomore Slump Or Comeback Of The Year\",",
+									"            \"artist\": \"Fall Out Boy\",",
+									"            \"year\": 2005,",
+									"            \"youTubeId\": \"Vg_AMXtiuok\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Don't Stay\",",
+									"            \"artist\": \"Linkin Park\",",
+									"            \"year\": 2003,",
+									"            \"youTubeId\": \"oWfGOVWrueo\"",
+									"        },",
+									"        {",
+									"            \"title\": \"It's Still Rock and Roll to Me\",",
+									"            \"artist\": \"Billy Joel\",",
+									"            \"year\": 1980,",
+									"            \"youTubeId\": \"5eAQa4MOGkE\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Everybody Wants To Rule The World\",",
+									"            \"artist\": \"Tears For Fears\",",
+									"            \"year\": 1985,",
+									"            \"youTubeId\": \"aGCdLKXNF3w\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Santeria\",",
+									"            \"artist\": \"Sublime\",",
+									"            \"year\": 1996,",
+									"            \"youTubeId\": \"AEYN5w4T_aM\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Can't Stop\",",
+									"            \"artist\": \"Red Hot Chili Peppers\",",
+									"            \"year\": 2002,",
+									"            \"youTubeId\": \"8DyziWtkfBw\"",
+									"        },",
+									"        {",
+									"            \"title\": \"I Will\",",
+									"            \"artist\": \"The Beatles\",",
+									"            \"year\": 1968,",
+									"            \"youTubeId\": \"p-abNGP1BK4\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Ob-La-Di, Ob-La-Da\",",
+									"            \"artist\": \"The Beatles\",",
+									"            \"year\": 1968,",
+									"            \"youTubeId\": \"_J9NpHKrKMw\"",
+									"        }",
+									"    ]",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Don't be Rude\",\r\n    \"songs\": [\r\n        {\r\n            \"title\": \"A Message to You Rudy\",\r\n            \"artist\": \"The Specials\",\r\n            \"year\": 1979,\r\n            \"youTubeId\": \"cntvEDbagAw\"\r\n        },\r\n        {\r\n            \"title\": \"Rudie Can't Fail\",\r\n            \"artist\": \"The Clash\",\r\n            \"year\": 1979,\r\n            \"youTubeId\": \"uEK9oK02D1M\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create eras",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"{",
+									"    \"name\": \"Old_songs\",",
+									"    \"songs\": [",
+									"        {",
+									"            \"title\": \"Be My Baby\",",
+									"            \"artist\": \"The Ronettes\",",
+									"            \"year\": 1963,",
+									"            \"youTubeId\": \"jSPpbOGnFgk\"",
+									"        },",
+									"        {",
+									"            \"title\": \"In My Room\",",
+									"            \"artist\": \"The Beach Boys\",",
+									"            \"year\": 1964,",
+									"            \"youTubeId\": \"EdrSbHU3-Ak\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Paint It, Black\",",
+									"            \"artist\": \"The Rolling Stones\",",
+									"            \"year\": 1966,",
+									"            \"youTubeId\": \"8-AK67iz3gI\"",
+									"        },",
+									"        {",
+									"            \"title\": \"I Want You(She's So Heavy)\",",
+									"            \"artist\": \"The Beatles\",",
+									"            \"year\": 1969,",
+									"            \"youTubeId\": \"tAe2Q_LhY8g\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Landslide\",",
+									"            \"artist\": \"Fleetwood Mac\",",
+									"            \"year\": 1975,",
+									"            \"youTubeId\": \"k4M53xndqiU\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Born to Run\",",
+									"            \"artist\": \"Bruce Springsteen\",",
+									"            \"year\": 1975,",
+									"            \"youTubeId\": \"Wu4_zVxmufY\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Let's Groove\",",
+									"            \"artist\": \"Earth, Wind & Fire\",",
+									"            \"year\": 1981,",
+									"            \"youTubeId\": \"Lrle0x_DHBM\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Raspberry Beret\",",
+									"            \"artist\": \"Prince\",",
+									"            \"year\": 1985,",
+									"            \"youTubeId\": \"l7vRSu_wsNc\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Don't Stop Me Now\",",
+									"            \"artist\": \"Queen\",",
+									"            \"year\": 1979,",
+									"            \"youTubeId\": \"HgzGwKwLmgM\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Ziggy Stardust\",",
+									"            \"artist\": \"David Bowie\",",
+									"            \"year\": 1972,",
+									"            \"youTubeId\": \"na8xgu-KLAk\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Friday I'm in Love\",",
+									"            \"artist\": \"The Cure\",",
+									"            \"year\": 1992,",
+									"            \"youTubeId\": \"mGgMZpGYiy8\"",
+									"        },",
+									"        {",
+									"            \"title\": \"1979\",",
+									"            \"artist\": \"The Smashing Pumpkins\",",
+									"            \"year\": 1995,",
+									"            \"youTubeId\": \"4aeETEoNfOg\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Heart-Shaped Box\",",
+									"            \"artist\": \"Nirvana\",",
+									"            \"year\": 1993,",
+									"            \"youTubeId\": \"n6P0SitRwy8\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Rollin' (Air Raid Vehicle)\",",
+									"            \"artist\": \"Limp Bizkit\",",
+									"            \"year\": 2000,",
+									"            \"youTubeId\": \"RYnFIRc0k6E\"",
+									"        },",
+									"        {",
+									"            \"title\": \"It's Gonna Be Me\",",
+									"            \"artist\": \"*NSYNC\",",
+									"            \"year\": 2000,",
+									"            \"youTubeId\": \"GQMlWwIXg3M\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Hear You Me\",",
+									"            \"artist\": \"Jimmy Eat World\",",
+									"            \"year\": 2001,",
+									"            \"youTubeId\": \"fcmFH5OvdtA\"",
+									"        },",
+									"        {",
+									"            \"title\": \"I'm Like A Lawyer With The Way I'm Always Trying To Get You Off (Me & You)\",",
+									"            \"artist\": \"Fall Out Boy\",",
+									"            \"year\": 2007,",
+									"            \"youTubeId\": \"FAgbZdrWiN4\"",
+									"        },",
+									"        {",
+									"            \"title\": \"This Love\",",
+									"            \"artist\": \"Maroon 5\",",
+									"            \"year\": 2002,",
+									"            \"youTubeId\": \"XPpTgCho5ZA\"",
+									"        },",
+									"        {",
+									"            \"title\": \"jellyous\",",
+									"            \"artist\": \"ILLIT\",",
+									"            \"year\": 2025,",
+									"            \"youTubeId\": \"GkG60kISnfc\"",
+									"        },",
+									"        {",
+									"            \"title\": \"Forget Her\",",
+									"            \"artist\": \"Jeff Buckley\",",
+									"            \"year\": 1994,",
+									"            \"youTubeId\": \"HO0svGjVEP8\"",
+									"        }",
+									"    ]",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Don't be Rude\",\r\n    \"songs\": [\r\n        {\r\n            \"title\": \"A Message to You Rudy\",\r\n            \"artist\": \"The Specials\",\r\n            \"year\": 1979,\r\n            \"youTubeId\": \"cntvEDbagAw\"\r\n        },\r\n        {\r\n            \"title\": \"Rudie Can't Fail\",\r\n            \"artist\": \"The Clash\",\r\n            \"year\": 1979,\r\n            \"youTubeId\": \"uEK9oK02D1M\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -108,7 +615,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:4000/api/playlist/68d9bab319024111c0004cbd",
+							"raw": "http://localhost:4000/api/playlist/68e84c8d753dcaaf879fff51",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -117,7 +624,7 @@
 							"path": [
 								"api",
 								"playlist",
-								"68d9bab319024111c0004cbd"
+								"68e84c8d753dcaaf879fff51"
 							]
 						}
 					},
@@ -129,7 +636,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:4000/api/playlist/633af66f9dd4614fc06dc9e9",
+							"raw": "http://localhost:4000/api/playlist/68e84c8d753dcaaf879fff52",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -138,7 +645,7 @@
 							"path": [
 								"api",
 								"playlist",
-								"633af66f9dd4614fc06dc9e9"
+								"68e84c8d753dcaaf879fff52"
 							]
 						}
 					},
@@ -146,11 +653,23 @@
 				},
 				{
 					"name": "Read Don't Be Rude (_id will be different each time it is created)",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
 					"request": {
 						"method": "GET",
 						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
-							"raw": "http://localhost:4000/api/playlist/68d9bb1619024111c0004cdb",
+							"raw": "http://localhost:4000/api/playlist/68e84c8d753dcaaf879fff53",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -159,7 +678,70 @@
 							"path": [
 								"api",
 								"playlist",
-								"68d9bb1619024111c0004cdb"
+								"68e84c8d753dcaaf879fff53"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Read esoterics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e6a506a7804e5051740d60",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e6a506a7804e5051740d60"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Read faves",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e6a506a7804e5051740d61",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e6a506a7804e5051740d61"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Read eras",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e6a506a7804e5051740d62",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e6a506a7804e5051740d62"
 							]
 						}
 					},
@@ -169,11 +751,188 @@
 		},
 		{
 			"name": "Update Playlist",
-			"item": []
+			"item": [
+				{
+					"name": "Patch Playlist name",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"ERAS\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e6a506a7804e5051740d62",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e6a506a7804e5051740d62"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Patch MoveSong",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"move\",\n    \"start\": 0,\n    \"end\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e6a506a7804e5051740d62/songs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e6a506a7804e5051740d62",
+								"songs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Patch AddSong",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"add\",\n    \"index\": 21,\n    \"song\": \n        {\n            \"title\": \"Revolution 9\",\n            \"artist\": \"The Beatles\",\n            \"year\": 1968,\n            \"youTubeId\": \"SNdcFPjGsm8\"\n        }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e6a506a7804e5051740d62/songs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e6a506a7804e5051740d62",
+								"songs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Patch EditSong",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e6a506a7804e5051740d62/songs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e6a506a7804e5051740d62",
+								"songs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Patch RemoveSong",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"remove\",\n    \"index\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e6a506a7804e5051740d62/songs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e6a506a7804e5051740d62",
+								"songs"
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		},
 		{
 			"name": "Delete Playlist",
-			"item": []
+			"item": [
+				{
+					"name": "Delete Playlist",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68eadf51377ce3adbee0e4e8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68eadf51377ce3adbee0e4e8"
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		},
 		{
 			"name": "Read Playlist Pairs",
@@ -202,7 +961,74 @@
 		},
 		{
 			"name": "Query Playlists",
-			"item": []
+			"item": [
+				{
+					"name": "queryName",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"startsWith\": \"U\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlists/query",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlists",
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "querySong",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Revolution 9\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/songs/query",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"songs",
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		}
 	]
 }
